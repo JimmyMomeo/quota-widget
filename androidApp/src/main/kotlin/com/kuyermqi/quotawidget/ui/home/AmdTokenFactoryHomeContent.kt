@@ -1,3 +1,4 @@
+@file:Suppress("MatchingDeclarationName")
 package com.kuyermqi.quotawidget.ui.home
 
 import android.content.res.Resources

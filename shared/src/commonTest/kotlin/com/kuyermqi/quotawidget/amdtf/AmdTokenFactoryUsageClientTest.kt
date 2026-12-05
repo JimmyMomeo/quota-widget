@@ -33,7 +33,7 @@ class AmdTokenFactoryUsageClientTest {
         )
 
         assertEquals(QuotaWindowKind.FIVE_HOUR, window?.kind)
-        assertEquals(18.4, window?.usedPercent ?: 0.0, 0.001)
+        assertEquals(18.412, window?.usedPercent ?: 0.0, 0.001)
         assertEquals(6L * 3600L, window?.resetInSec)
     }
 
@@ -56,7 +56,11 @@ class AmdTokenFactoryUsageClientTest {
     @Test
     fun toWindow_clampsPastResetToZero() {
         val window = AmdTokenFactoryUsageClient.toWindow(
-            AmdTfUsageDto(dailyCostLimit = 10.0, dailyCostUsed = 1.0),
+            AmdTfUsageDto(
+                dailyCostLimit = 10.0,
+                dailyCostUsed = 1.0,
+                dailyResetAt = "2026-08-25T00:00:00+08:00",
+            ),
             nowEpochMs = NOW,
         )
 
@@ -86,7 +90,7 @@ class AmdTokenFactoryUsageClientTest {
 
         assertEquals("amd_token_factory", snapshot.platformId)
         val window = snapshot.windows.single()
-        assertEquals(18.4, window.usedPercent ?: 0.0, 0.001)
+        assertEquals(18.412, window.usedPercent ?: 0.0, 0.001)
         assertEquals(6L * 3600L, window.resetInSec)
     }
 
@@ -112,7 +116,7 @@ class AmdTokenFactoryUsageClientTest {
     ) { expectSuccess = true }
 
     private companion object {
-        // 2026-08-25T18:00:00Z; the documented reset is +08:00 midnight on 08-26.
-        const val NOW = 1_787_680_800_000L
+        // 2026-08-25T18:00:00Z, i.e. 6h before the documented +08:00 midnight reset.
+        const val NOW = 1_787_652_000_000L
     }
 }

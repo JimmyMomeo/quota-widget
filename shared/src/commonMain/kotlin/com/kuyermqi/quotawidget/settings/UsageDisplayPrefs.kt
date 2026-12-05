@@ -75,7 +75,12 @@ class UsageDisplayPrefKeyScheme(
 /** Names of the card keys in the `quota_widget_settings` DataStore. */
 val SettingsUsageDisplayPrefKeys: UsageDisplayPrefKeyScheme = UsageDisplayPrefKeyScheme(
     prefixOf = { platformId ->
-        if (platformId in PlatformIds.sessionPlatforms) "session_$platformId" else platformId
+        when {
+            platformId in PlatformIds.sessionPlatforms -> "session_$platformId"
+            // Storage uses the short `amd_tf` prefix for the daily quota platform.
+            platformId == PlatformIds.AMD_TOKEN_FACTORY -> "amd_tf"
+            else -> platformId
+        }
     },
     tokens = mapOf(
         UsageDisplayPrefField.WINDOW_KIND to "widget_window",

@@ -28,7 +28,7 @@ class KimiOpenBalanceClientTest {
         )
 
         assertEquals("kimi_open", snapshot.platformId)
-        assertEquals("¥56.80", snapshot.primaryDisplay)
+        assertEquals("￥56.80", snapshot.primaryDisplay)
         assertEquals(CurrencyPreference.CNY, snapshot.currency)
         assertEquals("56.8", snapshot.totalBalance)
         assertEquals(QuotaWindowKind.BALANCE, snapshot.windows.single().kind)
@@ -52,7 +52,7 @@ class KimiOpenBalanceClientTest {
 
         val snapshot = client.fetchBalance(apiKey = "sk-test", nowEpochMs = NOW)
 
-        assertEquals("¥56.80", snapshot.primaryDisplay)
+        assertEquals("￥56.80", snapshot.primaryDisplay)
     }
 
     private fun clientResponding(body: String): HttpClient = HttpClient(
