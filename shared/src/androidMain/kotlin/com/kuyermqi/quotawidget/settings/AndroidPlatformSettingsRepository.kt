@@ -330,6 +330,76 @@ class AndroidPlatformSettingsRepository(
         )
     }
 
+    override fun observeAmdTokenFactorySettings(): Flow<AmdTokenFactorySettings> =
+        dataStore.data.map { prefs -> prefs.toAmdTokenFactorySettings(crypto) }.distinctUntilChanged()
+
+    override suspend fun getAmdTokenFactorySettings(): AmdTokenFactorySettings =
+        dataStore.data.first().toAmdTokenFactorySettings(crypto)
+
+    override suspend fun saveAmdTokenFactorySettings(settings: AmdTokenFactorySettings) {
+        editSettings { prefs ->
+            if (!settings.isConfigured) {
+                prefs.remove(SettingsKeys.AMD_TF_API_KEY_ENC)
+                prefs.clearWidgetPayload(PlatformIds.AMD_TOKEN_FACTORY)
+                prefs[widgetStatusKey(PlatformIds.AMD_TOKEN_FACTORY)] = StoredWidgetStatus.NOT_CONFIGURED
+            } else {
+                prefs[SettingsKeys.AMD_TF_API_KEY_ENC] = encrypt(settings.apiKey, AMD_TF_KEY_AD)
+                val status = prefs[widgetStatusKey(PlatformIds.AMD_TOKEN_FACTORY)]
+                if (status == null ||
+                    status == StoredWidgetStatus.NOT_CONFIGURED ||
+                    status == StoredWidgetStatus.NEEDS_REAUTH
+                ) {
+                    prefs[widgetStatusKey(PlatformIds.AMD_TOKEN_FACTORY)] = StoredWidgetStatus.LOADING
+                }
+            }
+            prefs.applyUsageDisplayPrefs(
+                PlatformIds.AMD_TOKEN_FACTORY,
+                settings.toUsageDisplayPrefs(),
+            )
+        }
+    }
+
+    override suspend fun clearAmdTokenFactorySettings() {
+        val current = getAmdTokenFactorySettings()
+        saveAmdTokenFactorySettings(
+            AmdTokenFactorySettings(
+                widgetWindowKind = current.widgetWindowKind,
+                usageDisplayMode = current.usageDisplayMode,
+                usageProgressStyle = current.usageProgressStyle,
+                usageResetStyle = current.usageResetStyle,
+            ),
+        )
+    }
+
+    override fun observeKimiOpenSettings(): Flow<KimiOpenSettings> =
+        dataStore.data.map { prefs -> prefs.toKimiOpenSettings(crypto) }.distinctUntilChanged()
+
+    override suspend fun getKimiOpenSettings(): KimiOpenSettings =
+        dataStore.data.first().toKimiOpenSettings(crypto)
+
+    override suspend fun saveKimiOpenSettings(settings: KimiOpenSettings) {
+        editSettings { prefs ->
+            if (!settings.isConfigured) {
+                prefs.remove(SettingsKeys.KIMI_OPEN_API_KEY_ENC)
+                prefs.clearWidgetPayload(PlatformIds.KIMI_OPEN)
+                prefs[widgetStatusKey(PlatformIds.KIMI_OPEN)] = StoredWidgetStatus.NOT_CONFIGURED
+            } else {
+                prefs[SettingsKeys.KIMI_OPEN_API_KEY_ENC] = encrypt(settings.apiKey, KIMI_OPEN_KEY_AD)
+                val status = prefs[widgetStatusKey(PlatformIds.KIMI_OPEN)]
+                if (status == null ||
+                    status == StoredWidgetStatus.NOT_CONFIGURED ||
+                    status == StoredWidgetStatus.NEEDS_REAUTH
+                ) {
+                    prefs[widgetStatusKey(PlatformIds.KIMI_OPEN)] = StoredWidgetStatus.LOADING
+                }
+            }
+        }
+    }
+
+    override suspend fun clearKimiOpenSettings() {
+        saveKimiOpenSettings(KimiOpenSettings())
+    }
+
     override fun observeSessionSettings(platformId: String): Flow<SessionPlatformSettings> =
         dataStore.data.map { prefs -> prefs.toSessionSettings(platformId, crypto) }.distinctUntilChanged()
 

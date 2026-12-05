@@ -13,9 +13,11 @@ import com.kuyermqi.quotawidget.domain.UsageResetStyle
 import com.kuyermqi.quotawidget.domain.UsageWindowKind
 import com.kuyermqi.quotawidget.platform.PlatformIds
 import com.kuyermqi.quotawidget.platform.PlatformRegistry
+import com.kuyermqi.quotawidget.settings.AmdTokenFactorySettings
 import com.kuyermqi.quotawidget.settings.CodexSettings
 import com.kuyermqi.quotawidget.settings.DeepSeekSettings
 import com.kuyermqi.quotawidget.settings.KimiCodeSettings
+import com.kuyermqi.quotawidget.settings.KimiOpenSettings
 import com.kuyermqi.quotawidget.settings.MagpieSettings
 import com.kuyermqi.quotawidget.settings.NewApiSettings
 import com.kuyermqi.quotawidget.settings.OpenCodeGoSettings
@@ -160,6 +162,37 @@ object DebugWidgetSeed {
                     window(QuotaWindowKind.FIVE_HOUR, 26.0, minutes(2 * 60)),
                     window(QuotaWindowKind.WEEKLY, 41.0, minutes(3 * 24 * 60)),
                 ),
+            ),
+        )
+
+        repo.saveAmdTokenFactorySettings(
+            AmdTokenFactorySettings(
+                apiKey = FAKE_KEY,
+                widgetWindowKind = UsageWindowKind.ROLLING,
+                usageDisplayMode = UsageDisplayMode.USED,
+                usageProgressStyle = style(PlatformIds.AMD_TOKEN_FACTORY, UsageProgressStyle.BAR),
+                usageResetStyle = resetStyle ?: UsageResetStyle.FOOTER,
+            ),
+        )
+        repo.saveWidgetSuccess(
+            PlatformIds.AMD_TOKEN_FACTORY,
+            snapshot(
+                PlatformIds.AMD_TOKEN_FACTORY,
+                now,
+                listOf(
+                    window(QuotaWindowKind.FIVE_HOUR, 18.4, minutes(6 * 60)),
+                ),
+            ),
+        )
+
+        repo.saveKimiOpenSettings(KimiOpenSettings(apiKey = FAKE_KEY))
+        repo.saveWidgetSuccess(
+            PlatformIds.KIMI_OPEN,
+            snapshot(
+                PlatformIds.KIMI_OPEN,
+                now,
+                emptyList(),
+                primaryDisplay = "¥56.80",
             ),
         )
 

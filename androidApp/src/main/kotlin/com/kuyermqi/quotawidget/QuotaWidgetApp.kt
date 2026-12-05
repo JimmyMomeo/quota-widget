@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.kuyermqi.quotawidget.amdtf.AmdTokenFactoryUsageClient
 import com.kuyermqi.quotawidget.antigravity.AntigravityClient
 import com.kuyermqi.quotawidget.cline.ClineClient
 import com.kuyermqi.quotawidget.codex.CodexOAuth
@@ -13,13 +14,16 @@ import com.kuyermqi.quotawidget.debug.shouldSkipRefreshForDebugFake
 import com.kuyermqi.quotawidget.deepseek.DeepSeekBalanceClient
 import com.kuyermqi.quotawidget.deepseek.createHttpClient
 import com.kuyermqi.quotawidget.kimi.KimiCodeUsageClient
+import com.kuyermqi.quotawidget.kimiopen.KimiOpenBalanceClient
 import com.kuyermqi.quotawidget.locale.AppLocale
 import com.kuyermqi.quotawidget.magpie.MagpieQuotaClient
 import com.kuyermqi.quotawidget.newapi.NewApiUsageClient
 import com.kuyermqi.quotawidget.opencode.OpenCodeGoClient
+import com.kuyermqi.quotawidget.provider.AmdTokenFactoryQuotaProvider
 import com.kuyermqi.quotawidget.provider.CodexQuotaProvider
 import com.kuyermqi.quotawidget.provider.DeepSeekQuotaProvider
 import com.kuyermqi.quotawidget.provider.KimiCodeQuotaProvider
+import com.kuyermqi.quotawidget.provider.KimiOpenQuotaProvider
 import com.kuyermqi.quotawidget.provider.MagpieQuotaProvider
 import com.kuyermqi.quotawidget.provider.NewApiQuotaProvider
 import com.kuyermqi.quotawidget.provider.OpenCodeGoQuotaProvider
@@ -95,6 +99,8 @@ class QuotaWidgetApp : Application() {
                 MagpieQuotaProvider(MagpieQuotaClient(httpClient)),
                 KimiCodeQuotaProvider(KimiCodeUsageClient(httpClient)),
                 ZhipuQuotaProvider(ZhipuUsageClient(httpClient)),
+                AmdTokenFactoryQuotaProvider(AmdTokenFactoryUsageClient(httpClient)),
+                KimiOpenQuotaProvider(KimiOpenBalanceClient(httpClient)),
             ) + sessionQuotaProviders(httpClient),
             shouldSkipRefresh = { platformId ->
                 shouldSkipRefreshForDebugFake(settingsRepository, platformId)

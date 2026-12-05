@@ -38,13 +38,20 @@ import com.kuyermqi.quotawidget.ui.components.TipBanner
 import com.kuyermqi.quotawidget.ui.components.isIgnoringBatteryOptimizations
 import com.kuyermqi.quotawidget.ui.components.providerLogo
 import com.kuyermqi.quotawidget.ui.components.requestIgnoreBatteryOptimizations
+import com.kuyermqi.quotawidget.ui.home.AmdTokenFactoryHomeContent
+import com.kuyermqi.quotawidget.ui.home.AmdTokenFactoryHomeState
+import com.kuyermqi.quotawidget.ui.home.amdTokenFactoryHomeEffects
 import com.kuyermqi.quotawidget.ui.home.CodexHomeContent
 import com.kuyermqi.quotawidget.ui.home.codexHomeEffects
 import com.kuyermqi.quotawidget.ui.home.DeepSeekHomeContent
 import com.kuyermqi.quotawidget.ui.home.deepSeekHomeEffects
 import com.kuyermqi.quotawidget.ui.home.HomeViewModel
 import com.kuyermqi.quotawidget.ui.home.KimiCodeHomeContent
+import com.kuyermqi.quotawidget.ui.home.KimiCodeHomeState
+import com.kuyermqi.quotawidget.ui.home.KimiOpenHomeContent
+import com.kuyermqi.quotawidget.ui.home.KimiOpenHomeState
 import com.kuyermqi.quotawidget.ui.home.kimiCodeHomeEffects
+import com.kuyermqi.quotawidget.ui.home.kimiOpenHomeEffects
 import com.kuyermqi.quotawidget.ui.home.MagpieHomeContent
 import com.kuyermqi.quotawidget.ui.home.magpieHomeEffects
 import com.kuyermqi.quotawidget.ui.home.NewApiHomeContent
@@ -109,6 +116,8 @@ fun HomeScreen(
     val magpie = homeViewModel.magpie
     val kimiCode = homeViewModel.kimiCode
     val zhipu = homeViewModel.zhipu
+    val amdTokenFactory = homeViewModel.amdTokenFactory
+    val kimiOpen = homeViewModel.kimiOpen
     val workBuddy = homeViewModel.workBuddy
     val workBuddyAi = homeViewModel.workBuddyAi
     val cline = homeViewModel.cline
@@ -122,6 +131,8 @@ fun HomeScreen(
     val magpieWidgetState = magpieHomeEffects(magpie)
     val kimiCodeWidgetState = kimiCodeHomeEffects(kimiCode)
     val zhipuWidgetState = zhipuHomeEffects(zhipu)
+    val amdTokenFactoryWidgetState = amdTokenFactoryHomeEffects(amdTokenFactory)
+    val kimiOpenWidgetState = kimiOpenHomeEffects(kimiOpen)
     val workBuddyBindings = sessionPlatformHomeEffects(workBuddy, settingsRepository, onRefreshPlatform)
     val workBuddyAiBindings =
         sessionPlatformHomeEffects(workBuddyAi, settingsRepository, onRefreshPlatform)
@@ -202,6 +213,18 @@ fun HomeScreen(
         PlatformIds.ZHIPU -> zhipu.summaryLabel(
             resources = resources,
             widgetState = zhipuWidgetState,
+            loadingMsg = msgLoadingBalance,
+            reauthMsg = msgNeedsReauth,
+        )
+        PlatformIds.AMD_TOKEN_FACTORY -> amdTokenFactory.summaryLabel(
+            resources = resources,
+            widgetState = amdTokenFactoryWidgetState,
+            loadingMsg = msgLoadingBalance,
+            reauthMsg = msgNeedsReauth,
+        )
+        PlatformIds.KIMI_OPEN -> kimiOpen.summaryLabel(
+            resources = resources,
+            widgetState = kimiOpenWidgetState,
             loadingMsg = msgLoadingBalance,
             reauthMsg = msgNeedsReauth,
         )
@@ -363,6 +386,14 @@ fun HomeScreen(
                     )
                     PlatformIds.ZHIPU -> ZhipuHomeContent(
                         state = zhipu,
+                        onRefreshPlatform = onRefreshPlatform,
+                    )
+                    PlatformIds.AMD_TOKEN_FACTORY -> AmdTokenFactoryHomeContent(
+                        state = amdTokenFactory,
+                        onRefreshPlatform = onRefreshPlatform,
+                    )
+                    PlatformIds.KIMI_OPEN -> KimiOpenHomeContent(
+                        state = kimiOpen,
                         onRefreshPlatform = onRefreshPlatform,
                     )
                     PlatformIds.WORKBUDDY -> SessionPlatformHomeContent(

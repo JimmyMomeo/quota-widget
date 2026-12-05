@@ -19,7 +19,9 @@ object PlatformIds {
     const val NEW_API = "new_api"
     const val MAGPIE = "magpie"
     const val KIMI_CODE = "kimi_code"
+    const val KIMI_OPEN = "kimi_open"
     const val ZHIPU = "zhipu"
+    const val AMD_TOKEN_FACTORY = "amd_token_factory"
     const val WORKBUDDY = "workbuddy"
     const val WORKBUDDY_AI = "workbuddy_ai"
     const val CLINE = "cline"
@@ -66,6 +68,15 @@ object PlatformRegistry {
             override val id = PlatformIds.ZHIPU
             override val displayName = "Zhipu"
             override val homeListName = "Zhipu GLM"
+        },
+        object : QuotaPlatform {
+            override val id = PlatformIds.AMD_TOKEN_FACTORY
+            override val displayName = "AMD Token Factory"
+        },
+        object : QuotaPlatform {
+            override val id = PlatformIds.KIMI_OPEN
+            override val displayName = "Kimi 开放平台"
+            override val homeListName = "Kimi 开放平台"
         },
         object : QuotaPlatform {
             override val id = PlatformIds.WORKBUDDY

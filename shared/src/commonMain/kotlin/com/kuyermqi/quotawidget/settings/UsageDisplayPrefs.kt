@@ -46,7 +46,8 @@ object UsageDisplayPrefFields {
         PlatformIds.CODEX,
         PlatformIds.MAGPIE,
         PlatformIds.KIMI_CODE,
-        PlatformIds.ZHIPU -> ALL
+        PlatformIds.ZHIPU,
+        PlatformIds.AMD_TOKEN_FACTORY -> ALL
         PlatformIds.NEW_API -> setOf(
             UsageDisplayPrefField.DISPLAY_MODE,
             UsageDisplayPrefField.PROGRESS_STYLE,

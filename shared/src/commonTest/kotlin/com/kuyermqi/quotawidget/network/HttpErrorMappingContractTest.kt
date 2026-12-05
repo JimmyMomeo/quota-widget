@@ -1,5 +1,6 @@
 package com.kuyermqi.quotawidget.network
 
+import com.kuyermqi.quotawidget.amdtf.AmdTokenFactoryUsageClient
 import com.kuyermqi.quotawidget.antigravity.AntigravityClient
 import com.kuyermqi.quotawidget.cline.ClineClient
 import com.kuyermqi.quotawidget.codex.CodexUsageClient
@@ -9,6 +10,7 @@ import com.kuyermqi.quotawidget.domain.CurrencyPreference
 import com.kuyermqi.quotawidget.domain.HttpStatusException
 import com.kuyermqi.quotawidget.domain.SessionExpiredException
 import com.kuyermqi.quotawidget.kimi.KimiCodeUsageClient
+import com.kuyermqi.quotawidget.kimiopen.KimiOpenBalanceClient
 import com.kuyermqi.quotawidget.magpie.MagpieQuotaClient
 import com.kuyermqi.quotawidget.newapi.NewApiUsageClient
 import com.kuyermqi.quotawidget.opencode.OpenCodeGoClient
@@ -70,6 +72,12 @@ class HttpErrorMappingContractTest {
         },
         PlatformCase("Zhipu") { http ->
             ZhipuUsageClient(http).fetchUsage("sk-test")
+        },
+        PlatformCase("AMD Token Factory") { http ->
+            AmdTokenFactoryUsageClient(http).fetchUsage("rc-test")
+        },
+        PlatformCase("Kimi Open") { http ->
+            KimiOpenBalanceClient(http).fetchBalance("sk-test")
         },
         PlatformCase("WorkBuddy") { http ->
             WorkBuddyClient(http).fetchQuota(WorkBuddyRegion.CHINA, session, saveSession)

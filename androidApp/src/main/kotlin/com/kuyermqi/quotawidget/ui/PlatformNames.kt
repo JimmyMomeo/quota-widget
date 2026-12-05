@@ -16,8 +16,10 @@ fun platformNameRes(platformId: String, homeList: Boolean = false): Int? = when 
     PlatformIds.NEW_API -> R.string.platform_name_new_api
     PlatformIds.MAGPIE -> R.string.platform_name_magpie
     PlatformIds.KIMI_CODE -> R.string.platform_name_kimi_code
+    PlatformIds.KIMI_OPEN -> R.string.platform_name_kimi_open
     PlatformIds.ZHIPU ->
         if (homeList) R.string.platform_name_zhipu_glm else R.string.platform_name_zhipu
+    PlatformIds.AMD_TOKEN_FACTORY -> R.string.platform_name_amd_token_factory
     PlatformIds.WORKBUDDY -> R.string.platform_name_workbuddy
     PlatformIds.WORKBUDDY_AI -> R.string.platform_name_workbuddy_ai
     PlatformIds.CLINE -> R.string.platform_name_cline

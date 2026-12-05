@@ -197,6 +197,36 @@ data class ZhipuSettings(
 }
 
 /**
+ * AMD Radeon Token Factory (developer.amd.com.cn). The `rc-` key is the only
+ * credential; quota is one daily window in pts.
+ */
+data class AmdTokenFactorySettings(
+    val apiKey: String = "",
+    val widgetWindowKind: UsageWindowKind = UsageWindowKind.ROLLING,
+    val usageDisplayMode: UsageDisplayMode = UsageDisplayMode.USED,
+    val usageProgressStyle: UsageProgressStyle = UsageProgressStyle.BAR,
+    val usageResetStyle: UsageResetStyle = UsageResetStyle.HIDDEN,
+) {
+    val isConfigured: Boolean
+        get() = apiKey.isNotBlank()
+}
+
+internal fun AmdTokenFactorySettings.toUsageDisplayPrefs(): UsageDisplayPrefs = UsageDisplayPrefs(
+    windowKind = widgetWindowKind,
+    usageDisplayMode = usageDisplayMode,
+    usageProgressStyle = usageProgressStyle,
+    usageResetStyle = usageResetStyle,
+)
+
+/** Kimi open platform (platform.kimi.com) account balance; key only. */
+data class KimiOpenSettings(
+    val apiKey: String = "",
+) {
+    val isConfigured: Boolean
+        get() = apiKey.isNotBlank()
+}
+
+/**
  * Atomically merges a refresh result into persisted settings: [guard] sees the value that is
  * stored when the write happens, [transform] maps it to the merged result, and the write is
  * skipped entirely (returning false) when [guard] rejects that value.
@@ -245,6 +275,16 @@ interface PlatformSettingsRepository {
     suspend fun getZhipuSettings(): ZhipuSettings
     suspend fun saveZhipuSettings(settings: ZhipuSettings)
     suspend fun clearZhipuSettings()
+
+    fun observeAmdTokenFactorySettings(): Flow<AmdTokenFactorySettings>
+    suspend fun getAmdTokenFactorySettings(): AmdTokenFactorySettings
+    suspend fun saveAmdTokenFactorySettings(settings: AmdTokenFactorySettings)
+    suspend fun clearAmdTokenFactorySettings()
+
+    fun observeKimiOpenSettings(): Flow<KimiOpenSettings>
+    suspend fun getKimiOpenSettings(): KimiOpenSettings
+    suspend fun saveKimiOpenSettings(settings: KimiOpenSettings)
+    suspend fun clearKimiOpenSettings()
 
     fun observeSessionSettings(platformId: String): Flow<SessionPlatformSettings>
     suspend fun getSessionSettings(platformId: String): SessionPlatformSettings

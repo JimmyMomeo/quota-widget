@@ -448,3 +448,4 @@ internal fun rememberWallpaperBackdropColors(): List<Color>? {
     }
     return colors
 }
+

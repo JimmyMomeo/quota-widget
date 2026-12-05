@@ -97,6 +97,9 @@ class SeedPinActivity : Activity() {
             "OpenCode 总览" to "OpenCodeGoOverviewWidgetReceiver",
             "Kimi 总览" to "KimiCodeOverviewWidgetReceiver",
             "Zhipu 总览" to "ZhipuOverviewWidgetReceiver",
+            "AMD Token Factory 2×2" to "AmdTokenFactoryWidgetReceiver",
+            "AMD Token Factory 2×1" to "AmdTokenFactoryCompactWidgetReceiver",
+            "Kimi 开放平台 余额 2×2" to "KimiOpenBalanceWidgetReceiver",
         )
     }
 }

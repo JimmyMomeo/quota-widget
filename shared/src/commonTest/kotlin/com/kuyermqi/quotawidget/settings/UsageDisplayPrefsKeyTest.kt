@@ -46,6 +46,12 @@ class UsageDisplayPrefsKeyTest {
                 "zhipu_usage_progress_style",
                 "zhipu_usage_reset_style",
             ),
+            PlatformIds.AMD_TOKEN_FACTORY to listOf(
+                "amd_tf_widget_window",
+                "amd_tf_usage_display",
+                "amd_tf_usage_progress_style",
+                "amd_tf_usage_reset_style",
+            ),
         )
         val fields = UsageDisplayPrefField.entries
         for ((platformId, names) in expected) {

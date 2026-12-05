@@ -182,6 +182,28 @@ internal fun Preferences.toZhipuSettings(crypto: SettingsCrypto): ZhipuSettings 
     )
 }
 
+internal fun Preferences.toAmdTokenFactorySettings(crypto: SettingsCrypto): AmdTokenFactorySettings {
+    val apiKey = this[SettingsKeys.AMD_TF_API_KEY_ENC]
+        ?.let { runCatching { crypto.decrypt(it, AMD_TF_KEY_AD) }.getOrDefault("") }
+        .orEmpty()
+    return AmdTokenFactorySettings(
+        apiKey = apiKey,
+        widgetWindowKind = UsageWindowKind.fromStorage(this[SettingsKeys.AMD_TF_WIDGET_WINDOW]),
+        usageDisplayMode = UsageDisplayMode.fromStorage(this[SettingsKeys.AMD_TF_USAGE_DISPLAY]),
+        usageProgressStyle = UsageProgressStyle.fromStorage(
+            this[SettingsKeys.AMD_TF_USAGE_PROGRESS_STYLE],
+        ),
+        usageResetStyle = UsageResetStyle.fromStorage(this[SettingsKeys.AMD_TF_USAGE_RESET_STYLE]),
+    )
+}
+
+internal fun Preferences.toKimiOpenSettings(crypto: SettingsCrypto): KimiOpenSettings {
+    val apiKey = this[SettingsKeys.KIMI_OPEN_API_KEY_ENC]
+        ?.let { runCatching { crypto.decrypt(it, KIMI_OPEN_KEY_AD) }.getOrDefault("") }
+        .orEmpty()
+    return KimiOpenSettings(apiKey = apiKey)
+}
+
 internal fun Preferences.toSessionSettings(
     platformId: String,
     crypto: SettingsCrypto,
@@ -253,6 +275,12 @@ internal fun Preferences.toStoredCredentialPresence(platformId: String): StoredC
         )
         PlatformIds.ZHIPU -> StoredCredentialPresence(
             hasApiKey = this[SettingsKeys.ZHIPU_API_KEY_ENC].isStored(),
+        )
+        PlatformIds.AMD_TOKEN_FACTORY -> StoredCredentialPresence(
+            hasApiKey = this[SettingsKeys.AMD_TF_API_KEY_ENC].isStored(),
+        )
+        PlatformIds.KIMI_OPEN -> StoredCredentialPresence(
+            hasApiKey = this[SettingsKeys.KIMI_OPEN_API_KEY_ENC].isStored(),
         )
         in PlatformIds.sessionPlatforms -> StoredCredentialPresence(
             hasAccessToken = this[sessionAccessKey(platformId)].isStored(),

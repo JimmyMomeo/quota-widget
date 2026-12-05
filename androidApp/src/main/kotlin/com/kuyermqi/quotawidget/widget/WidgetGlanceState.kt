@@ -148,6 +148,26 @@ object WidgetGlanceState {
         Target(ZhipuWidget(), ZhipuWidget::class.java, PlatformIds.ZHIPU),
         Target(ZhipuCompactWidget(), ZhipuCompactWidget::class.java, PlatformIds.ZHIPU),
         Target(ZhipuOverviewWidget(), ZhipuOverviewWidget::class.java, PlatformIds.ZHIPU),
+        Target(
+            AmdTokenFactoryWidget(),
+            AmdTokenFactoryWidget::class.java,
+            PlatformIds.AMD_TOKEN_FACTORY,
+        ),
+        Target(
+            AmdTokenFactoryCompactWidget(),
+            AmdTokenFactoryCompactWidget::class.java,
+            PlatformIds.AMD_TOKEN_FACTORY,
+        ),
+        Target(
+            KimiOpenBalanceWidget(),
+            KimiOpenBalanceWidget::class.java,
+            PlatformIds.KIMI_OPEN,
+        ),
+        Target(
+            KimiOpenBalanceCompactWidget(),
+            KimiOpenBalanceCompactWidget::class.java,
+            PlatformIds.KIMI_OPEN,
+        ),
         Target(WorkBuddyWidget(), WorkBuddyWidget::class.java, PlatformIds.WORKBUDDY),
         Target(
             WorkBuddyCompactWidget(),
@@ -355,6 +375,18 @@ object WidgetGlanceState {
     fun Preferences.toZhipuUsageProgressStyle(): UsageProgressStyle = cardPrefs(PlatformIds.ZHIPU).usageProgressStyle
 
     fun Preferences.toZhipuUsageResetStyle(): UsageResetStyle = cardPrefs(PlatformIds.ZHIPU).usageResetStyle
+
+    fun Preferences.toAmdTokenFactoryUsageWindowKind(): UsageWindowKind =
+        cardPrefs(PlatformIds.AMD_TOKEN_FACTORY).windowKind
+
+    fun Preferences.toAmdTokenFactoryUsageDisplayMode(): UsageDisplayMode =
+        cardPrefs(PlatformIds.AMD_TOKEN_FACTORY).usageDisplayMode
+
+    fun Preferences.toAmdTokenFactoryUsageProgressStyle(): UsageProgressStyle =
+        cardPrefs(PlatformIds.AMD_TOKEN_FACTORY).usageProgressStyle
+
+    fun Preferences.toAmdTokenFactoryUsageResetStyle(): UsageResetStyle =
+        cardPrefs(PlatformIds.AMD_TOKEN_FACTORY).usageResetStyle
 
     fun Preferences.toSessionUsageWindowKind(platformId: String): UsageWindowKind = cardPrefs(platformId).windowKind
 
