@@ -52,6 +52,13 @@
     <string name="widget_kimi_open_compact_description">1 行で Kimi 开放平台のアカウント残高を表示</string>
     <string name="kimi_open_api_key_hint">Kimi 开放平台コンソール（platform.kimi.com）で作成した API キー</string>
     <string name="kimi_open_invalid_key">Kimi 开放平台 API キーが無効または期限切れです。設定を確認してください。</string>
+    <string name="platform_name_zhipu_big_model">Zhipu BigModel</string>
+    <string name="widget_zhipu_big_model_label">Zhipu BigModel のアカウント残高を表示</string>
+    <string name="widget_zhipu_big_model_description">Zhipu BigModel のアカウント残高を表示</string>
+    <string name="widget_zhipu_big_model_compact_label">Zhipu BigModel のアカウント残高を表示</string>
+    <string name="widget_zhipu_big_model_compact_description">1 行で Zhipu BigModel のアカウント残高を表示</string>
+    <string name="zhipu_big_model_api_key_hint">Zhipu BigModel コンソール（bigmodel.cn）で作成した API キー</string>
+    <string name="zhipu_big_model_invalid_key">Zhipu BigModel API キーが無効または期限切れです。設定を確認してください。</string>
     <string name="widget_magpie_overview_label">Magpie 使用状況の概要</string>
     <string name="widget_magpie_overview_description">Magpie ゲートウェイで選択したプロバイダーの 5 時間・毎週・毎月の枠をまとめて表示</string>
     <string name="widget_loading">読み込み中…</string>

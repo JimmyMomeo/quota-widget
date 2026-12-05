@@ -52,6 +52,13 @@
     <string name="widget_kimi_open_compact_description">Afficher le solde du compte Kimi Open Platform sur une ligne</string>
     <string name="kimi_open_api_key_hint">Une clé API de la console Kimi Open Platform (platform.kimi.com)</string>
     <string name="kimi_open_invalid_key">La clé API Kimi Open Platform est invalide ou a expiré. Vérifiez la configuration.</string>
+    <string name="platform_name_zhipu_big_model">Zhipu BigModel</string>
+    <string name="widget_zhipu_big_model_label">Afficher le solde du compte Zhipu BigModel</string>
+    <string name="widget_zhipu_big_model_description">Afficher le solde du compte Zhipu BigModel</string>
+    <string name="widget_zhipu_big_model_compact_label">Afficher le solde du compte Zhipu BigModel</string>
+    <string name="widget_zhipu_big_model_compact_description">Afficher le solde du compte Zhipu BigModel sur une ligne</string>
+    <string name="zhipu_big_model_api_key_hint">Une clé API de la console Zhipu BigModel (bigmodel.cn)</string>
+    <string name="zhipu_big_model_invalid_key">La clé API Zhipu BigModel est invalide ou a expiré. Vérifiez la configuration.</string>
     <string name="widget_magpie_overview_label">Vue d\'ensemble de Magpie</string>
     <string name="widget_magpie_overview_description">Afficher ensemble les quotas de 5 heures, hebdomadaire et mensuel du fournisseur Magpie sélectionné</string>
     <string name="widget_loading">Chargement…</string>

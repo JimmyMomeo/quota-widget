@@ -20,6 +20,7 @@ internal suspend fun shouldSkipRefreshForDebugFake(
         PlatformIds.ZHIPU -> listOf(repo.getZhipuSettings().apiKey)
         PlatformIds.AMD_TOKEN_FACTORY -> listOf(repo.getAmdTokenFactorySettings().apiKey)
         PlatformIds.KIMI_OPEN -> listOf(repo.getKimiOpenSettings().apiKey)
+        PlatformIds.ZHIPU_BIG_MODEL -> listOf(repo.getZhipuBigModelSettings().apiKey)
         in PlatformIds.sessionPlatforms -> repo.getSessionSettings(platformId).let {
             listOf(it.apiKey, it.accessToken, it.refreshToken)
         }

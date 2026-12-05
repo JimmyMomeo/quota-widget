@@ -507,5 +507,29 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/kimi_open_balance_widget_compact_info" />
         </receiver>
+
+        <receiver
+            android:name=".widget.ZhipuBigModelBalanceWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_zhipu_big_model_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/zhipu_big_model_balance_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.ZhipuBigModelBalanceCompactWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_zhipu_big_model_compact_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/zhipu_big_model_balance_widget_compact_info" />
+        </receiver>
     </application>
 </manifest>

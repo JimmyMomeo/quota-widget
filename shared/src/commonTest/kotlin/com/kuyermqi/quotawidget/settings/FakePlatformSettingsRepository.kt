@@ -23,6 +23,7 @@ class FakePlatformSettingsRepository(
     zhipu: ZhipuSettings = ZhipuSettings(),
     amdTokenFactory: AmdTokenFactorySettings = AmdTokenFactorySettings(),
     kimiOpen: KimiOpenSettings = KimiOpenSettings(),
+    zhipuBigModel: ZhipuBigModelSettings = ZhipuBigModelSettings(),
     sessionSettings: Map<String, SessionPlatformSettings> = emptyMap(),
     widgetStates: Map<String, WidgetDisplayState> = emptyMap(),
 ) : PlatformSettingsRepository {
@@ -35,6 +36,7 @@ class FakePlatformSettingsRepository(
     private val zhipuFlow = MutableStateFlow(zhipu)
     private val amdTokenFactoryFlow = MutableStateFlow(amdTokenFactory)
     private val kimiOpenFlow = MutableStateFlow(kimiOpen)
+    private val zhipuBigModelFlow = MutableStateFlow(zhipuBigModel)
     private val sessionFlows = mutableMapOf<String, MutableStateFlow<SessionPlatformSettings>>()
         .apply {
             for (platformId in PlatformIds.sessionPlatforms) {
@@ -70,6 +72,9 @@ class FakePlatformSettingsRepository(
         ),
         PlatformIds.KIMI_OPEN to MutableStateFlow(
             widgetStates[PlatformIds.KIMI_OPEN] ?: WidgetDisplayState.NotConfigured,
+        ),
+        PlatformIds.ZHIPU_BIG_MODEL to MutableStateFlow(
+            widgetStates[PlatformIds.ZHIPU_BIG_MODEL] ?: WidgetDisplayState.NotConfigured,
         ),
     )
     private val refreshPhases = mutableMapOf<String, RefreshIconPhase>()
@@ -276,6 +281,23 @@ class FakePlatformSettingsRepository(
         widgetFlow(PlatformIds.KIMI_OPEN).value = WidgetDisplayState.NotConfigured
     }
 
+    override fun observeZhipuBigModelSettings(): Flow<ZhipuBigModelSettings> =
+        zhipuBigModelFlow.asStateFlow()
+
+    override suspend fun getZhipuBigModelSettings(): ZhipuBigModelSettings = zhipuBigModelFlow.value
+
+    override suspend fun saveZhipuBigModelSettings(settings: ZhipuBigModelSettings) {
+        zhipuBigModelFlow.value = settings
+        if (!settings.isConfigured) {
+            widgetFlow(PlatformIds.ZHIPU_BIG_MODEL).value = WidgetDisplayState.NotConfigured
+        }
+    }
+
+    override suspend fun clearZhipuBigModelSettings() {
+        zhipuBigModelFlow.value = ZhipuBigModelSettings()
+        widgetFlow(PlatformIds.ZHIPU_BIG_MODEL).value = WidgetDisplayState.NotConfigured
+    }
+
     override fun observeSessionSettings(platformId: String): Flow<SessionPlatformSettings> =
         sessionFlow(platformId).asStateFlow()
 
@@ -332,6 +354,7 @@ class FakePlatformSettingsRepository(
                 PlatformIds.ZHIPU -> zhipuFlow.value.isConfigured
                 PlatformIds.AMD_TOKEN_FACTORY -> amdTokenFactoryFlow.value.isConfigured
                 PlatformIds.KIMI_OPEN -> kimiOpenFlow.value.isConfigured
+                PlatformIds.ZHIPU_BIG_MODEL -> zhipuBigModelFlow.value.isConfigured
                 in PlatformIds.sessionPlatforms ->
                     sessionFlow(platformId).value.isConfiguredFor(platformId)
                 else -> false

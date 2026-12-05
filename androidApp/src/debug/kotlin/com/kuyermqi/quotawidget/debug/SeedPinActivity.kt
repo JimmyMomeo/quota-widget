@@ -100,6 +100,7 @@ class SeedPinActivity : Activity() {
             "AMD Token Factory 2×2" to "AmdTokenFactoryWidgetReceiver",
             "AMD Token Factory 2×1" to "AmdTokenFactoryCompactWidgetReceiver",
             "Kimi 开放平台 余额 2×2" to "KimiOpenBalanceWidgetReceiver",
+            "智谱 BigModel 余额 2×2" to "ZhipuBigModelBalanceWidgetReceiver",
         )
     }
 }

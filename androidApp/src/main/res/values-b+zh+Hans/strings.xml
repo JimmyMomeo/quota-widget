@@ -52,6 +52,13 @@
     <string name="widget_kimi_open_compact_description">单行显示 Kimi 开放平台账户余额</string>
     <string name="kimi_open_api_key_hint">在 Kimi 开放平台控制台（platform.kimi.com）创建的 API Key</string>
     <string name="kimi_open_invalid_key">Kimi 开放平台 API Key 无效或已失效，请检查配置</string>
+    <string name="platform_name_zhipu_big_model">智谱 BigModel</string>
+    <string name="widget_zhipu_big_model_label">显示智谱 BigModel 账户余额</string>
+    <string name="widget_zhipu_big_model_description">显示智谱 BigModel 账户余额</string>
+    <string name="widget_zhipu_big_model_compact_label">显示智谱 BigModel 账户余额</string>
+    <string name="widget_zhipu_big_model_compact_description">单行显示智谱 BigModel 账户余额</string>
+    <string name="zhipu_big_model_api_key_hint">在智谱 BigModel 开放平台（bigmodel.cn）创建的 API Key</string>
+    <string name="zhipu_big_model_invalid_key">智谱 BigModel API Key 无效或已失效，请检查配置</string>
     <string name="widget_magpie_overview_label">Magpie 使用情况总览</string>
     <string name="widget_magpie_overview_description">同时查看 Magpie 网关选定供应商的 5 小时、每周与每月额度</string>
     <string name="widget_loading">加载中…</string>

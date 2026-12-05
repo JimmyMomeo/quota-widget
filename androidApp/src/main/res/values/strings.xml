@@ -52,6 +52,13 @@
     <string name="widget_kimi_open_compact_description">Show the Kimi open platform account balance on one line</string>
     <string name="kimi_open_api_key_hint">An API key from the Kimi open platform console (platform.kimi.com)</string>
     <string name="kimi_open_invalid_key">The Kimi open platform API key is invalid or expired. Check your configuration.</string>
+    <string name="platform_name_zhipu_big_model">Zhipu BigModel</string>
+    <string name="widget_zhipu_big_model_label">Show the Zhipu BigModel account balance</string>
+    <string name="widget_zhipu_big_model_description">Show the Zhipu BigModel account balance</string>
+    <string name="widget_zhipu_big_model_compact_label">Show the Zhipu BigModel account balance</string>
+    <string name="widget_zhipu_big_model_compact_description">Show the Zhipu BigModel account balance on one line</string>
+    <string name="zhipu_big_model_api_key_hint">An API key from the Zhipu BigModel console (bigmodel.cn)</string>
+    <string name="zhipu_big_model_invalid_key">The Zhipu BigModel API key is invalid or expired. Check your configuration.</string>
     <string name="widget_magpie_overview_label">Magpie Usage Overview</string>
     <string name="widget_magpie_overview_description">View the selected Magpie gateway provider\'s 5-hour, weekly, and monthly allowances together</string>
     <string name="widget_loading">Loading…</string>

@@ -19,11 +19,13 @@ import com.kuyermqi.quotawidget.locale.AppLocale
 import com.kuyermqi.quotawidget.magpie.MagpieQuotaClient
 import com.kuyermqi.quotawidget.newapi.NewApiUsageClient
 import com.kuyermqi.quotawidget.opencode.OpenCodeGoClient
+import com.kuyermqi.quotawidget.zhipubigmodel.ZhipuBigModelBalanceClient
 import com.kuyermqi.quotawidget.provider.AmdTokenFactoryQuotaProvider
 import com.kuyermqi.quotawidget.provider.CodexQuotaProvider
 import com.kuyermqi.quotawidget.provider.DeepSeekQuotaProvider
 import com.kuyermqi.quotawidget.provider.KimiCodeQuotaProvider
 import com.kuyermqi.quotawidget.provider.KimiOpenQuotaProvider
+import com.kuyermqi.quotawidget.provider.ZhipuBigModelQuotaProvider
 import com.kuyermqi.quotawidget.provider.MagpieQuotaProvider
 import com.kuyermqi.quotawidget.provider.NewApiQuotaProvider
 import com.kuyermqi.quotawidget.provider.OpenCodeGoQuotaProvider
@@ -101,6 +103,7 @@ class QuotaWidgetApp : Application() {
                 ZhipuQuotaProvider(ZhipuUsageClient(httpClient)),
                 AmdTokenFactoryQuotaProvider(AmdTokenFactoryUsageClient(httpClient)),
                 KimiOpenQuotaProvider(KimiOpenBalanceClient(httpClient)),
+                ZhipuBigModelQuotaProvider(ZhipuBigModelBalanceClient(httpClient)),
             ) + sessionQuotaProviders(httpClient),
             shouldSkipRefresh = { platformId ->
                 shouldSkipRefreshForDebugFake(settingsRepository, platformId)

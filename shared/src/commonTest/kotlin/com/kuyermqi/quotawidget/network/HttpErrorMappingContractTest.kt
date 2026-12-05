@@ -11,6 +11,7 @@ import com.kuyermqi.quotawidget.domain.HttpStatusException
 import com.kuyermqi.quotawidget.domain.SessionExpiredException
 import com.kuyermqi.quotawidget.kimi.KimiCodeUsageClient
 import com.kuyermqi.quotawidget.kimiopen.KimiOpenBalanceClient
+import com.kuyermqi.quotawidget.zhipubigmodel.ZhipuBigModelBalanceClient
 import com.kuyermqi.quotawidget.magpie.MagpieQuotaClient
 import com.kuyermqi.quotawidget.newapi.NewApiUsageClient
 import com.kuyermqi.quotawidget.opencode.OpenCodeGoClient
@@ -78,6 +79,9 @@ class HttpErrorMappingContractTest {
         },
         PlatformCase("Kimi Open") { http ->
             KimiOpenBalanceClient(http).fetchBalance("sk-test")
+        },
+        PlatformCase("Zhipu BigModel") { http ->
+            ZhipuBigModelBalanceClient(http).fetchBalance("sk-test")
         },
         PlatformCase("WorkBuddy") { http ->
             WorkBuddyClient(http).fetchQuota(WorkBuddyRegion.CHINA, session, saveSession)

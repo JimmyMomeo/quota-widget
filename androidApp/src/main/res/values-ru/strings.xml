@@ -52,6 +52,13 @@
     <string name="widget_kimi_open_compact_description">Показывать баланс аккаунта Kimi Open Platform в одну строку</string>
     <string name="kimi_open_api_key_hint">API-ключ из консоли Kimi Open Platform (platform.kimi.com)</string>
     <string name="kimi_open_invalid_key">Ключ API Kimi Open Platform недействителен или истёк. Проверьте настройки.</string>
+    <string name="platform_name_zhipu_big_model">Zhipu BigModel</string>
+    <string name="widget_zhipu_big_model_label">Показывать баланс аккаунта Zhipu BigModel</string>
+    <string name="widget_zhipu_big_model_description">Показывать баланс аккаунта Zhipu BigModel</string>
+    <string name="widget_zhipu_big_model_compact_label">Показывать баланс аккаунта Zhipu BigModel</string>
+    <string name="widget_zhipu_big_model_compact_description">Показывать баланс аккаунта Zhipu BigModel в одну строку</string>
+    <string name="zhipu_big_model_api_key_hint">API-ключ из консоли Zhipu BigModel (bigmodel.cn)</string>
+    <string name="zhipu_big_model_invalid_key">Ключ API Zhipu BigModel недействителен или истёк. Проверьте настройки.</string>
     <string name="widget_magpie_overview_label">Обзор использования Magpie</string>
     <string name="widget_magpie_overview_description">Показывать квоты выбранного провайдера Magpie за 5 часов, неделю и месяц</string>
     <string name="widget_loading">Загрузка…</string>

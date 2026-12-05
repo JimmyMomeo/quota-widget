@@ -61,6 +61,8 @@ import com.kuyermqi.quotawidget.ui.home.openCodeGoHomeEffects
 import com.kuyermqi.quotawidget.ui.home.SessionPlatformHomeContent
 import com.kuyermqi.quotawidget.ui.home.sessionPlatformHomeEffects
 import com.kuyermqi.quotawidget.ui.home.ZhipuHomeContent
+import com.kuyermqi.quotawidget.ui.home.ZhipuBigModelHomeContent
+import com.kuyermqi.quotawidget.ui.home.zhipuBigModelHomeEffects
 import com.kuyermqi.quotawidget.ui.home.zhipuHomeEffects
 import com.kuyermqi.quotawidget.webview.InAppWebViewActivity
 import com.kuyermqi.quotawidget.widget.WidgetSyncCoordinator
@@ -118,6 +120,7 @@ fun HomeScreen(
     val zhipu = homeViewModel.zhipu
     val amdTokenFactory = homeViewModel.amdTokenFactory
     val kimiOpen = homeViewModel.kimiOpen
+    val zhipuBigModel = homeViewModel.zhipuBigModel
     val workBuddy = homeViewModel.workBuddy
     val workBuddyAi = homeViewModel.workBuddyAi
     val cline = homeViewModel.cline
@@ -133,6 +136,7 @@ fun HomeScreen(
     val zhipuWidgetState = zhipuHomeEffects(zhipu)
     val amdTokenFactoryWidgetState = amdTokenFactoryHomeEffects(amdTokenFactory)
     val kimiOpenWidgetState = kimiOpenHomeEffects(kimiOpen)
+    val zhipuBigModelWidgetState = zhipuBigModelHomeEffects(zhipuBigModel)
     val workBuddyBindings = sessionPlatformHomeEffects(workBuddy, settingsRepository, onRefreshPlatform)
     val workBuddyAiBindings =
         sessionPlatformHomeEffects(workBuddyAi, settingsRepository, onRefreshPlatform)
@@ -225,6 +229,12 @@ fun HomeScreen(
         PlatformIds.KIMI_OPEN -> kimiOpen.summaryLabel(
             resources = resources,
             widgetState = kimiOpenWidgetState,
+            loadingMsg = msgLoadingBalance,
+            reauthMsg = msgNeedsReauth,
+        )
+        PlatformIds.ZHIPU_BIG_MODEL -> zhipuBigModel.summaryLabel(
+            resources = resources,
+            widgetState = zhipuBigModelWidgetState,
             loadingMsg = msgLoadingBalance,
             reauthMsg = msgNeedsReauth,
         )
@@ -394,6 +404,10 @@ fun HomeScreen(
                     )
                     PlatformIds.KIMI_OPEN -> KimiOpenHomeContent(
                         state = kimiOpen,
+                        onRefreshPlatform = onRefreshPlatform,
+                    )
+                    PlatformIds.ZHIPU_BIG_MODEL -> ZhipuBigModelHomeContent(
+                        state = zhipuBigModel,
                         onRefreshPlatform = onRefreshPlatform,
                     )
                     PlatformIds.WORKBUDDY -> SessionPlatformHomeContent(

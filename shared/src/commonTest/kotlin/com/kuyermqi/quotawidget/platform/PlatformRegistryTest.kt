@@ -16,6 +16,7 @@ class PlatformRegistryTest {
         assertNotNull(PlatformRegistry.find(PlatformIds.ZHIPU))
         assertNotNull(PlatformRegistry.find(PlatformIds.AMD_TOKEN_FACTORY))
         assertNotNull(PlatformRegistry.find(PlatformIds.KIMI_OPEN))
+        assertNotNull(PlatformRegistry.find(PlatformIds.ZHIPU_BIG_MODEL))
         assertEquals("DeepSeek", PlatformRegistry.displayName(PlatformIds.DEEPSEEK))
         assertEquals("OpenCode Go", PlatformRegistry.displayName(PlatformIds.OPENCODE_GO))
         assertEquals("Codex", PlatformRegistry.displayName(PlatformIds.CODEX))
@@ -26,6 +27,7 @@ class PlatformRegistryTest {
         assertEquals("Zhipu GLM", PlatformRegistry.find(PlatformIds.ZHIPU)?.homeListName)
         assertEquals("AMD Token Factory", PlatformRegistry.displayName(PlatformIds.AMD_TOKEN_FACTORY))
         assertEquals("Kimi 开放平台", PlatformRegistry.displayName(PlatformIds.KIMI_OPEN))
+        assertEquals("智谱 BigModel", PlatformRegistry.displayName(PlatformIds.ZHIPU_BIG_MODEL))
     }
 
     @Test

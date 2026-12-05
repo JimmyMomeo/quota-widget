@@ -29,6 +29,7 @@ class HomeViewModel(
     val zhipu = ZhipuHomeState(settingsRepository)
     val amdTokenFactory = AmdTokenFactoryHomeState(settingsRepository)
     val kimiOpen = KimiOpenHomeState(settingsRepository)
+    val zhipuBigModel = ZhipuBigModelHomeState(settingsRepository)
     val workBuddy = SessionPlatformHomeState(settingsRepository, PlatformIds.WORKBUDDY)
     val workBuddyAi = SessionPlatformHomeState(settingsRepository, PlatformIds.WORKBUDDY_AI)
     val cline = SessionPlatformHomeState(settingsRepository, PlatformIds.CLINE)
@@ -72,6 +73,7 @@ class HomeViewModel(
             zhipu.applyLoaded(settingsRepository.getZhipuSettings())
             amdTokenFactory.applyLoaded(settingsRepository.getAmdTokenFactorySettings())
             kimiOpen.applyLoaded(settingsRepository.getKimiOpenSettings())
+            zhipuBigModel.applyLoaded(settingsRepository.getZhipuBigModelSettings())
             workBuddy.applyPersisted(settingsRepository.getSessionSettings(PlatformIds.WORKBUDDY))
             workBuddyAi.applyPersisted(
                 settingsRepository.getSessionSettings(PlatformIds.WORKBUDDY_AI),
@@ -98,6 +100,7 @@ class HomeViewModel(
         PlatformIds.ZHIPU -> zhipu.isConfigured
         PlatformIds.AMD_TOKEN_FACTORY -> amdTokenFactory.isConfigured
         PlatformIds.KIMI_OPEN -> kimiOpen.isConfigured
+        PlatformIds.ZHIPU_BIG_MODEL -> zhipuBigModel.isConfigured
         PlatformIds.WORKBUDDY -> workBuddy.isConfigured
         PlatformIds.WORKBUDDY_AI -> workBuddyAi.isConfigured
         PlatformIds.CLINE -> cline.isConfigured
@@ -117,6 +120,7 @@ class HomeViewModel(
             PlatformIds.ZHIPU -> zhipu.discardDrafts()
             PlatformIds.AMD_TOKEN_FACTORY -> amdTokenFactory.discardDrafts()
             PlatformIds.KIMI_OPEN -> kimiOpen.discardDrafts()
+            PlatformIds.ZHIPU_BIG_MODEL -> zhipuBigModel.discardDrafts()
             PlatformIds.WORKBUDDY -> workBuddy.discardDrafts()
             PlatformIds.WORKBUDDY_AI -> workBuddyAi.discardDrafts()
             PlatformIds.CLINE -> cline.discardDrafts()

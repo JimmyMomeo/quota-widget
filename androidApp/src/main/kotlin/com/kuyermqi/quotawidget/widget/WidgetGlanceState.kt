@@ -103,13 +103,34 @@ object WidgetGlanceState {
         val platformId: String,
     )
 
-    private fun targets(): List<Target> = listOf(
+    private fun targets(): List<Target> = buildList {
+        addAll(deepseekTargets())
+        addAll(openCodeGoTargets())
+        addAll(codexTargets())
+        addAll(newApiTargets())
+        addAll(magpieTargets())
+        addAll(kimiCodeTargets())
+        addAll(zhipuTargets())
+        addAll(amdTokenFactoryTargets())
+        addAll(kimiOpenTargets())
+        addAll(zhipuBigModelTargets())
+        addAll(workbuddyTargets())
+        addAll(workBuddyAiTargets())
+        addAll(clineTargets())
+        addAll(commandCodeTargets())
+        addAll(antigravityTargets())
+    }
+
+    private fun deepseekTargets(): List<Target> = listOf(
         Target(DeepSeekBalanceWidget(), DeepSeekBalanceWidget::class.java, PlatformIds.DEEPSEEK),
         Target(
             DeepSeekBalanceCompactWidget(),
             DeepSeekBalanceCompactWidget::class.java,
             PlatformIds.DEEPSEEK,
         ),
+    )
+
+    private fun openCodeGoTargets(): List<Target> = listOf(
         Target(OpenCodeGoWidget(), OpenCodeGoWidget::class.java, PlatformIds.OPENCODE_GO),
         Target(
             OpenCodeGoCompactWidget(),
@@ -121,9 +142,15 @@ object WidgetGlanceState {
             OpenCodeGoOverviewWidget::class.java,
             PlatformIds.OPENCODE_GO,
         ),
+    )
+
+    private fun codexTargets(): List<Target> = listOf(
         Target(CodexWidget(), CodexWidget::class.java, PlatformIds.CODEX),
         Target(CodexCompactWidget(), CodexCompactWidget::class.java, PlatformIds.CODEX),
         Target(CodexOverviewWidget(), CodexOverviewWidget::class.java, PlatformIds.CODEX),
+    )
+
+    private fun newApiTargets(): List<Target> = listOf(
         Target(NewApiBalanceWidget(), NewApiBalanceWidget::class.java, PlatformIds.NEW_API),
         Target(
             NewApiBalanceCompactWidget(),
@@ -131,9 +158,15 @@ object WidgetGlanceState {
             PlatformIds.NEW_API,
         ),
         Target(NewApiUsageWidget(), NewApiUsageWidget::class.java, PlatformIds.NEW_API),
+    )
+
+    private fun magpieTargets(): List<Target> = listOf(
         Target(MagpieWidget(), MagpieWidget::class.java, PlatformIds.MAGPIE),
         Target(MagpieCompactWidget(), MagpieCompactWidget::class.java, PlatformIds.MAGPIE),
         Target(MagpieOverviewWidget(), MagpieOverviewWidget::class.java, PlatformIds.MAGPIE),
+    )
+
+    private fun kimiCodeTargets(): List<Target> = listOf(
         Target(KimiCodeWidget(), KimiCodeWidget::class.java, PlatformIds.KIMI_CODE),
         Target(
             KimiCodeCompactWidget(),
@@ -145,9 +178,15 @@ object WidgetGlanceState {
             KimiCodeOverviewWidget::class.java,
             PlatformIds.KIMI_CODE,
         ),
+    )
+
+    private fun zhipuTargets(): List<Target> = listOf(
         Target(ZhipuWidget(), ZhipuWidget::class.java, PlatformIds.ZHIPU),
         Target(ZhipuCompactWidget(), ZhipuCompactWidget::class.java, PlatformIds.ZHIPU),
         Target(ZhipuOverviewWidget(), ZhipuOverviewWidget::class.java, PlatformIds.ZHIPU),
+    )
+
+    private fun amdTokenFactoryTargets(): List<Target> = listOf(
         Target(
             AmdTokenFactoryWidget(),
             AmdTokenFactoryWidget::class.java,
@@ -158,6 +197,9 @@ object WidgetGlanceState {
             AmdTokenFactoryCompactWidget::class.java,
             PlatformIds.AMD_TOKEN_FACTORY,
         ),
+    )
+
+    private fun kimiOpenTargets(): List<Target> = listOf(
         Target(
             KimiOpenBalanceWidget(),
             KimiOpenBalanceWidget::class.java,
@@ -168,6 +210,22 @@ object WidgetGlanceState {
             KimiOpenBalanceCompactWidget::class.java,
             PlatformIds.KIMI_OPEN,
         ),
+    )
+
+    private fun zhipuBigModelTargets(): List<Target> = listOf(
+        Target(
+            ZhipuBigModelBalanceWidget(),
+            ZhipuBigModelBalanceWidget::class.java,
+            PlatformIds.ZHIPU_BIG_MODEL,
+        ),
+        Target(
+            ZhipuBigModelBalanceCompactWidget(),
+            ZhipuBigModelBalanceCompactWidget::class.java,
+            PlatformIds.ZHIPU_BIG_MODEL,
+        ),
+    )
+
+    private fun workbuddyTargets(): List<Target> = listOf(
         Target(WorkBuddyWidget(), WorkBuddyWidget::class.java, PlatformIds.WORKBUDDY),
         Target(
             WorkBuddyCompactWidget(),
@@ -179,6 +237,9 @@ object WidgetGlanceState {
             WorkBuddyOverviewWidget::class.java,
             PlatformIds.WORKBUDDY,
         ),
+    )
+
+    private fun workBuddyAiTargets(): List<Target> = listOf(
         Target(WorkBuddyAiWidget(), WorkBuddyAiWidget::class.java, PlatformIds.WORKBUDDY_AI),
         Target(
             WorkBuddyAiCompactWidget(),
@@ -190,9 +251,15 @@ object WidgetGlanceState {
             WorkBuddyAiOverviewWidget::class.java,
             PlatformIds.WORKBUDDY_AI,
         ),
+    )
+
+    private fun clineTargets(): List<Target> = listOf(
         Target(ClineWidget(), ClineWidget::class.java, PlatformIds.CLINE),
         Target(ClineCompactWidget(), ClineCompactWidget::class.java, PlatformIds.CLINE),
         Target(ClineOverviewWidget(), ClineOverviewWidget::class.java, PlatformIds.CLINE),
+    )
+
+    private fun commandCodeTargets(): List<Target> = listOf(
         Target(CommandCodeWidget(), CommandCodeWidget::class.java, PlatformIds.COMMAND_CODE),
         Target(
             CommandCodeCompactWidget(),
@@ -204,6 +271,9 @@ object WidgetGlanceState {
             CommandCodeOverviewWidget::class.java,
             PlatformIds.COMMAND_CODE,
         ),
+    )
+
+    private fun antigravityTargets(): List<Target> = listOf(
         Target(AntigravityWidget(), AntigravityWidget::class.java, PlatformIds.ANTIGRAVITY),
         Target(
             AntigravityCompactWidget(),

@@ -52,6 +52,13 @@
     <string name="widget_kimi_open_compact_description">Konto-Guthaben der Kimi Open Platform in einer Zeile anzeigen</string>
     <string name="kimi_open_api_key_hint">Ein API-Schlüssel aus der Kimi-Open-Platform-Konsole (platform.kimi.com)</string>
     <string name="kimi_open_invalid_key">Der Kimi Open Platform API-Schlüssel ist ungültig oder abgelaufen. Prüfen Sie die Konfiguration.</string>
+    <string name="platform_name_zhipu_big_model">Zhipu BigModel</string>
+    <string name="widget_zhipu_big_model_label">Konto-Guthaben von Zhipu BigModel anzeigen</string>
+    <string name="widget_zhipu_big_model_description">Konto-Guthaben von Zhipu BigModel anzeigen</string>
+    <string name="widget_zhipu_big_model_compact_label">Konto-Guthaben von Zhipu BigModel anzeigen</string>
+    <string name="widget_zhipu_big_model_compact_description">Konto-Guthaben von Zhipu BigModel in einer Zeile anzeigen</string>
+    <string name="zhipu_big_model_api_key_hint">Ein API-Schlüssel aus der Zhipu-BigModel-Konsole (bigmodel.cn)</string>
+    <string name="zhipu_big_model_invalid_key">Der Zhipu BigModel API-Schlüssel ist ungültig oder abgelaufen. Prüfen Sie die Konfiguration.</string>
     <string name="widget_magpie_overview_label">Magpie-Nutzungsübersicht</string>
     <string name="widget_magpie_overview_description">5-Stunden-, wöchentliche und monatliche Kontingente des gewählten Magpie-Gateway-Anbieters zusammen anzeigen</string>
     <string name="widget_loading">Wird geladen…</string>

@@ -22,6 +22,7 @@ import com.kuyermqi.quotawidget.settings.MagpieSettings
 import com.kuyermqi.quotawidget.settings.NewApiSettings
 import com.kuyermqi.quotawidget.settings.OpenCodeGoSettings
 import com.kuyermqi.quotawidget.settings.SessionPlatformSettings
+import com.kuyermqi.quotawidget.settings.ZhipuBigModelSettings
 import com.kuyermqi.quotawidget.settings.ZhipuSettings
 import com.kuyermqi.quotawidget.util.currentTimeMillis
 
@@ -193,6 +194,17 @@ object DebugWidgetSeed {
                 now,
                 emptyList(),
                 primaryDisplay = "¥56.80",
+            ),
+        )
+
+        repo.saveZhipuBigModelSettings(ZhipuBigModelSettings(apiKey = FAKE_KEY))
+        repo.saveWidgetSuccess(
+            PlatformIds.ZHIPU_BIG_MODEL,
+            snapshot(
+                PlatformIds.ZHIPU_BIG_MODEL,
+                now,
+                emptyList(),
+                primaryDisplay = "¥128.00",
             ),
         )
 

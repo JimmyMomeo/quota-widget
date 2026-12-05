@@ -22,6 +22,7 @@ internal val REFRESH_PHASE_PLATFORM_IDS: List<String> = buildList {
     add(PlatformIds.ZHIPU)
     add(PlatformIds.AMD_TOKEN_FACTORY)
     add(PlatformIds.KIMI_OPEN)
+    add(PlatformIds.ZHIPU_BIG_MODEL)
     addAll(PlatformIds.sessionPlatforms)
 }
 
@@ -83,6 +84,7 @@ internal object SettingsKeys {
     val AMD_TF_USAGE_PROGRESS_STYLE = stringPreferencesKey("amd_tf_usage_progress_style")
     val AMD_TF_USAGE_RESET_STYLE = stringPreferencesKey("amd_tf_usage_reset_style")
     val KIMI_OPEN_API_KEY_ENC = stringPreferencesKey("kimi_open_api_key_enc")
+    val ZHIPU_BIG_MODEL_API_KEY_ENC = stringPreferencesKey("zhipu_big_model_api_key_enc")
     val ACTIVE_PLATFORM_ID = stringPreferencesKey("active_platform_id")
     val LEGACY_WIDGET_STATUS = stringPreferencesKey("widget_status")
     val LEGACY_WIDGET_ERROR = stringPreferencesKey("widget_error")
@@ -119,6 +121,7 @@ internal val KIMI_CODE_KEY_AD = "kimi_code_api_key".encodeToByteArray()
 internal val ZHIPU_KEY_AD = "zhipu_api_key".encodeToByteArray()
 internal val AMD_TF_KEY_AD = "amd_tf_api_key".encodeToByteArray()
 internal val KIMI_OPEN_KEY_AD = "kimi_open_api_key".encodeToByteArray()
+internal val ZHIPU_BIG_MODEL_KEY_AD = "zhipu_big_model_api_key".encodeToByteArray()
 
 internal fun sessionAccessKey(platformId: String) =
     stringPreferencesKey("session_${platformId}_access_enc")

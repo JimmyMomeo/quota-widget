@@ -226,6 +226,14 @@ data class KimiOpenSettings(
         get() = apiKey.isNotBlank()
 }
 
+/** Zhipu BigModel open platform (bigmodel.cn) account balance; key only. */
+data class ZhipuBigModelSettings(
+    val apiKey: String = "",
+) {
+    val isConfigured: Boolean
+        get() = apiKey.isNotBlank()
+}
+
 /**
  * Atomically merges a refresh result into persisted settings: [guard] sees the value that is
  * stored when the write happens, [transform] maps it to the merged result, and the write is
@@ -285,6 +293,11 @@ interface PlatformSettingsRepository {
     suspend fun getKimiOpenSettings(): KimiOpenSettings
     suspend fun saveKimiOpenSettings(settings: KimiOpenSettings)
     suspend fun clearKimiOpenSettings()
+
+    fun observeZhipuBigModelSettings(): Flow<ZhipuBigModelSettings>
+    suspend fun getZhipuBigModelSettings(): ZhipuBigModelSettings
+    suspend fun saveZhipuBigModelSettings(settings: ZhipuBigModelSettings)
+    suspend fun clearZhipuBigModelSettings()
 
     fun observeSessionSettings(platformId: String): Flow<SessionPlatformSettings>
     suspend fun getSessionSettings(platformId: String): SessionPlatformSettings

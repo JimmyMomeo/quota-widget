@@ -400,6 +400,36 @@ class AndroidPlatformSettingsRepository(
         saveKimiOpenSettings(KimiOpenSettings())
     }
 
+    override fun observeZhipuBigModelSettings(): Flow<ZhipuBigModelSettings> =
+        dataStore.data.map { prefs -> prefs.toZhipuBigModelSettings(crypto) }.distinctUntilChanged()
+
+    override suspend fun getZhipuBigModelSettings(): ZhipuBigModelSettings =
+        dataStore.data.first().toZhipuBigModelSettings(crypto)
+
+    override suspend fun saveZhipuBigModelSettings(settings: ZhipuBigModelSettings) {
+        editSettings { prefs ->
+            if (!settings.isConfigured) {
+                prefs.remove(SettingsKeys.ZHIPU_BIG_MODEL_API_KEY_ENC)
+                prefs.clearWidgetPayload(PlatformIds.ZHIPU_BIG_MODEL)
+                prefs[widgetStatusKey(PlatformIds.ZHIPU_BIG_MODEL)] = StoredWidgetStatus.NOT_CONFIGURED
+            } else {
+                prefs[SettingsKeys.ZHIPU_BIG_MODEL_API_KEY_ENC] =
+                    encrypt(settings.apiKey, ZHIPU_BIG_MODEL_KEY_AD)
+                val status = prefs[widgetStatusKey(PlatformIds.ZHIPU_BIG_MODEL)]
+                if (status == null ||
+                    status == StoredWidgetStatus.NOT_CONFIGURED ||
+                    status == StoredWidgetStatus.NEEDS_REAUTH
+                ) {
+                    prefs[widgetStatusKey(PlatformIds.ZHIPU_BIG_MODEL)] = StoredWidgetStatus.LOADING
+                }
+            }
+        }
+    }
+
+    override suspend fun clearZhipuBigModelSettings() {
+        saveZhipuBigModelSettings(ZhipuBigModelSettings())
+    }
+
     override fun observeSessionSettings(platformId: String): Flow<SessionPlatformSettings> =
         dataStore.data.map { prefs -> prefs.toSessionSettings(platformId, crypto) }.distinctUntilChanged()
 

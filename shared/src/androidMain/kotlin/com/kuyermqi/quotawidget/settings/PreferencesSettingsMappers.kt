@@ -204,6 +204,13 @@ internal fun Preferences.toKimiOpenSettings(crypto: SettingsCrypto): KimiOpenSet
     return KimiOpenSettings(apiKey = apiKey)
 }
 
+internal fun Preferences.toZhipuBigModelSettings(crypto: SettingsCrypto): ZhipuBigModelSettings {
+    val apiKey = this[SettingsKeys.ZHIPU_BIG_MODEL_API_KEY_ENC]
+        ?.let { runCatching { crypto.decrypt(it, ZHIPU_BIG_MODEL_KEY_AD) }.getOrDefault("") }
+        .orEmpty()
+    return ZhipuBigModelSettings(apiKey = apiKey)
+}
+
 internal fun Preferences.toSessionSettings(
     platformId: String,
     crypto: SettingsCrypto,
@@ -281,6 +288,9 @@ internal fun Preferences.toStoredCredentialPresence(platformId: String): StoredC
         )
         PlatformIds.KIMI_OPEN -> StoredCredentialPresence(
             hasApiKey = this[SettingsKeys.KIMI_OPEN_API_KEY_ENC].isStored(),
+        )
+        PlatformIds.ZHIPU_BIG_MODEL -> StoredCredentialPresence(
+            hasApiKey = this[SettingsKeys.ZHIPU_BIG_MODEL_API_KEY_ENC].isStored(),
         )
         in PlatformIds.sessionPlatforms -> StoredCredentialPresence(
             hasAccessToken = this[sessionAccessKey(platformId)].isStored(),
